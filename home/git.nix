@@ -4,7 +4,7 @@
     settings = {
       user.name = "kaka";
       # GitHubのnoreplyアドレス（実メールアドレスの公開を避ける）
-      user.email = "111382108+kakametomu@users.noreply.github.com";
+      user.email = "111382108+kakametom@users.noreply.github.com";
       init.defaultBranch = "main";
     };
   };
