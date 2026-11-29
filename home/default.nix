@@ -62,6 +62,7 @@
     ".config/ghostty/".source = ./ghostty;
     ".config/wezterm/".source = ./wezterm;
     ".config/tmux/tmux.conf".source = ./tmux/tmux.conf;
+    ".config/herdr/config.toml".source = ./herdr/config.toml;
     ".local/share/icons/hicolor/256x256/apps/upnote.png".source = ./icons/upnote.png;
   };
 
