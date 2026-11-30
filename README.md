@@ -88,6 +88,14 @@ nixpkgs 未対応のため AppImage を手動配置する:
 2. `~/Applications/UpNote.AppImage` に配置
 3. `upnote` コマンドまたはアプリメニューから起動（ラッパーは home/default.nix で定義）
 
+## Steam
+
+minipc / main で有効（`hosts/common/steam.nix`）。vbox には入れていない。
+
+- Proton-GE: ゲームのプロパティ → 互換性 → 「GE-Proton」を選択
+- GameMode: ゲームの起動オプションに `gamemoderun %command%` を指定（動作確認は `gamemoded -s`）
+- Remote Play / LAN 転送用のポートは開放していない
+
 ## claude-code / codex
 
 アップストリームの更新頻度（ほぼ毎日、日によっては複数回）が Nix のビルド/switch

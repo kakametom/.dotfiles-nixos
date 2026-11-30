@@ -4,6 +4,8 @@
     ../../hosts/common/default.nix
     # YubiKey によるログイン・sudo 認証。vbox は検証用のため読み込まない (docs/yubikey.md)
     ../../hosts/common/yubikey.nix
+    # Steam（ゲーム用。vbox には入れない）
+    ../../hosts/common/steam.nix
     ./kde.nix
   ];
 
