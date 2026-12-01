@@ -142,5 +142,5 @@ gamescope -w 1920 -h 1080 -W 2560 -H 1440 -- %command%
 
 - [x] 起動オプションの `PROTON_LOG=1 WINEDEBUG=+steamclient` を消す。
 - [x] `~/steam-2052410.log`(最終的に約 109MB)を消す。
-- [ ] クラウド同期をオンに戻す(衝突時は「ローカル」を選ぶ)。
+- [x] クラウド同期をオンに戻す(衝突時は「ローカル」を選ぶ)。
 - [ ] 問題が無ければ、バックアップ `~/.local/share/Steam/backup-lang-20261201211325` を消す。
