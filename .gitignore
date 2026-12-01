@@ -1,3 +1,6 @@
 .codex
-.claude
+# Claude Code: プロジェクト共有の設定とフックだけ管理し、ローカル設定は無視する
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
 *.html

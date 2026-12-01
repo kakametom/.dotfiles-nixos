@@ -32,3 +32,10 @@ nix build .#homeConfigurations.myHome.activationPackage
 - Put host-specific hardware, GPU, and desktop choices in `hosts/<host>`.
 - Put user-level packages and dotfiles in `home`.
 - Keep README focused on human-facing usage and installation notes.
+
+## Git Workflow
+
+- Commits that change only files under `docs/ai-logs/` may be pushed directly to `main` without asking.
+- Ask the user before pushing any commit that touches other files.
+- Pushes send all unpushed commits, so ask first if any unpushed commit touches files outside `docs/ai-logs/`.
+- For Claude Code, `.claude/hooks/check-push.sh` (PreToolUse hook) enforces this by asking for confirmation when unpushed commits touch files outside `docs/ai-logs/`.
