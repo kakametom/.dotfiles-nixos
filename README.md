@@ -94,6 +94,9 @@ minipc / main で有効（`hosts/common/steam.nix`）。vbox には入れてい�
 
 - Proton-GE: ゲームのプロパティ → 互換性 → 「GE-Proton」を選択
 - GameMode: ゲームの起動オプションに `gamemoderun %command%` を指定（動作確認は `gamemoded -s`）
+- Gamescope: ゲームを固定解像度で描かせ、ウィンドウへ拡大表示する。ウィンドウサイズを変えるとクリック判定がずれるゲーム向け
+  - 起動オプション例: `gamescope -w 1920 -h 1080 -W 2560 -H 1440 -- %command%`（`-w`/`-h` がゲームの解像度、`-W`/`-H` がウィンドウの大きさ）
+  - ゲーム側はウィンドウモードにする。`PROTON_ENABLE_WAYLAND=1` とは併用しない
 - Remote Play / LAN 転送用のポートは開放していない
 
 ## claude-code / codex

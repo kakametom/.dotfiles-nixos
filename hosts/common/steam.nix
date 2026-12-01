@@ -11,4 +11,9 @@
 
   # ゲーム起動時に CPU ガバナー等を最適化（起動オプション: gamemoderun %command%）
   programs.gamemode.enable = true;
+
+  # Valve 製のマイクロコンポジタ。ゲームを固定解像度で描かせ、ウィンドウへは拡大して表示する
+  # ウィンドウサイズを変えると入力判定がずれるゲーム用
+  # （起動オプション例: gamescope -w 1920 -h 1080 -W 2560 -H 1440 -- %command%）
+  programs.gamescope.enable = true;
 }
