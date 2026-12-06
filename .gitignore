@@ -4,3 +4,4 @@
 !.claude/settings.json
 !.claude/hooks/
 *.html
+!home/nvim/doc/index.html
