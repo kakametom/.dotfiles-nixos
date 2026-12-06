@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neovim Config Docs</title>
+  <style>
+    :root {
+      --bg: #1e1e2e;
+      --surface: #181825;
+      --surface2: #313244;
+      --overlay: #45475a;
+      --text: #cdd6f4;
+      --subtext: #a6adc8;
+      --blue: #89b4fa;
+      --lavender: #b4befe;
+      --green: #a6e3a1;
+      --teal: #94e2d5;
+      --yellow: #f9e2af;
+      --peach: #fab387;
+      --red: #f38ba8;
+      --mauve: #cba6f7;
+      --sidebar-w: 220px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── Sidebar ── */
+    nav {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      padding: 24px 0;
+      position: fixed;
+      top: 0; left: 0;
+      height: 100vh;
+      overflow-y: auto;
+      border-right: 1px solid var(--surface2);
+    }
+
+    nav .logo {
+      padding: 0 20px 20px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--mauve);
+      letter-spacing: 0.03em;
+    }
+
+    nav ul { list-style: none; }
+
+    nav .section-label {
+      padding: 12px 20px 4px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--overlay);
+    }
+
+    nav a {
+      display: block;
+      padding: 6px 20px;
+      color: var(--subtext);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-left: 3px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    nav a:hover, nav a.active {
+      color: var(--blue);
+      border-left-color: var(--blue);
+      background: rgba(137,180,250,0.06);
+    }
+
+    /* ── Main ── */
+    main {
+      margin-left: var(--sidebar-w);
+      padding: 48px 56px;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--mauve);
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--subtext);
+      margin-bottom: 48px;
+      font-size: 0.95rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--lavender);
+      margin: 48px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--surface2);
+    }
+
+    h3 {
+      font-size: 1rem;
+      color: var(--teal);
+      margin: 24px 0 10px;
+    }
+
+    p {
+      color: var(--subtext);
+      line-height: 1.75;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    /* ── Code ── */
+    code {
+      font-family: 'JetBrains Mono', 'Cascadia Code', monospace;
+      font-size: 0.85em;
+      background: var(--surface2);
+      color: var(--peach);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--surface2);
+      border-radius: 8px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin: 12px 0 20px;
+    }
+    pre code {
+      background: transparent;
+      color: var(--text);
+      padding: 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* ── Table ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 24px;
+      font-size: 0.9rem;
+    }
+    thead th {
+      background: var(--surface2);
+      color: var(--lavender);
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+    }
+    tbody tr { border-bottom: 1px solid var(--surface2); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td {
+      padding: 9px 14px;
+      color: var(--subtext);
+      vertical-align: top;
+    }
+    tbody td:first-child { color: var(--green); font-family: monospace; white-space: nowrap; }
+    tbody tr:hover td { background: rgba(255,255,255,0.02); }
+
+    /* ── Plugin card ── */
+    .plugin-card {
+      background: var(--surface);
+      border: 1px solid var(--surface2);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+    }
+    .plugin-card .plugin-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .plugin-card .plugin-repo {
+      font-size: 0.78rem;
+      color: var(--overlay);
+      margin-bottom: 8px;
+      font-family: monospace;
+    }
+    .plugin-card p { margin-bottom: 0; }
+
+    /* ── Badge ── */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    .badge-lazy   { background: rgba(166,227,161,0.15); color: var(--green); }
+    .badge-eager  { background: rgba(243,139,168,0.15); color: var(--red); }
+    .badge-event  { background: rgba(137,180,250,0.15); color: var(--blue); }
+
+    /* ── Tag block ── */
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      background: var(--surface2);
+      color: var(--mauve);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      margin: 3px 4px 3px 0;
+    }
+
+    section { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+
+<!-- ======== Sidebar ======== -->
+<nav>
+  <div class="logo">nvim config</div>
+  <ul>
+    <li class="section-label">Overview</li>
+    <li><a href="#overview">はじめに</a></li>
+    <li><a href="#structure">ディレクトリ構成</a></li>
+
+    <li class="section-label">Core</li>
+    <li><a href="#options">Options</a></li>
+    <li><a href="#keymaps">Keymaps</a></li>
+    <li><a href="#lsp">LSP</a></li>
+
+    <li class="section-label">Plugins</li>
+    <li><a href="#plugin-manager">Plugin Manager</a></li>
+    <li><a href="#colorscheme">Colorscheme</a></li>
+    <li><a href="#completion">Completion</a></li>
+    <li><a href="#file-explorer">File Explorer</a></li>
+    <li><a href="#motion">Motion</a></li>
+    <li><a href="#snacks">Snacks</a></li>
+    <li><a href="#search">Search</a></li>
+  </ul>
+</nav>
+
+<!-- ======== Main ======== -->
+<main>
+
+  <!-- Overview -->
+  <h1 id="overview">Neovim Config Docs</h1>
+  <p class="subtitle">NixOS / home-manager で管理された個人設定のリファレンス</p>
+
+  <section>
+    <p>
+      この設定は <strong>NixOS + home-manager</strong> で管理されており、
+      ソースは <code>~/dotfiles-nixos/home/nvim/</code> に存在します。
+      <code>~/.config/nvim</code> は Nix ストアへのシンボリックリンクのため <strong>直接編集不可</strong> です。
+      変更後は <code>home-manager switch</code> を実行して反映させてください。
+    </p>
+    <p>
+      プラグイン管理には <strong>lazy.nvim</strong> を使用しています。
+      リーダーキーは <code>&lt;Space&gt;</code>、ローカルリーダーキーは <code>\</code> です。
+    </p>
+  </section>
+
+  <!-- Structure -->
+  <h2 id="structure">ディレクトリ構成</h2>
+  <pre><code>nvim/
+├── init.lua                 # エントリポイント
+└── lua/
+    ├── config/
+    │   ├── lazy.lua         # lazy.nvim セットアップ & Leader 設定
+    │   ├── keymaps.lua      # グローバルキーマップ
+    │   └── options.lua      # vim.opt 設定群
+    ├── lsp/
+    │   ├── init.lua         # LSP 有効化リスト
+    │   ├── lua_ls.lua       # Lua LSP 設定
+    │   └── nixd.lua         # Nix LSP 設定
+    └── plugins/
+        ├── blink-cmp.lua    # 補完エンジン
+        ├── colorscheme.lua  # カラースキーム
+        ├── flash.lua        # モーション
+        ├── lspconfig.lua    # LSP プラグイン宣言
+        ├── oil.lua          # ファイラー
+        └── snacks.lua       # QoL パック</code></pre>
+
+  <!-- Options -->
+  <h2 id="options">Options</h2>
+  <p>主な <code>vim.opt</code> 設定。</p>
+  <table>
+    <thead><tr><th>オプション</th><th>値</th><th>説明</th></tr></thead>
+    <tbody>
+      <tr><td>number</td><td>true</td><td>行番号を表示</td></tr>
+      <tr><td>cursorline</td><td>true</td><td>カーソル行をハイライト</td></tr>
+      <tr><td>expandtab</td><td>true</td><td>タブをスペースに展開</td></tr>
+      <tr><td>shiftwidth / tabstop / softtabstop</td><td>2</td><td>インデント幅 2 スペース</td></tr>
+      <tr><td>shiftround</td><td>true</td><td>インデントを shiftwidth の倍数に揃える</td></tr>
+      <tr><td>scrolloff</td><td>3</td><td>カーソルが画面端 3 行手前でスクロール</td></tr>
+      <tr><td>signcolumn</td><td>"yes"</td><td>サインカラムを常時表示</td></tr>
+      <tr><td>winborder</td><td>"rounded"</td><td>ウィンドウ枠を丸角に</td></tr>
+      <tr><td>whichwrap</td><td>b,s,h,l,&lt;,&gt;,[,],~</td><td>h/l で行をまたいで移動</td></tr>
+    </tbody>
+  </table>
+
+  <h3>ユーザーコマンド</h3>
+  <table>
+    <thead><tr><th>コマンド</th><th>説明</th></tr></thead>
+    <tbody>
+      <tr><td>:InitLua</td><td>init.lua を開く</td></tr>
+    </tbody>
+  </table>
+
+  <h3>略称 (abbreviation)</h3>
+  <table>
+    <thead><tr><th>入力</th><th>展開</th><th>説明</th></tr></thead>
+    <tbody>
+      <tr><td>qw</td><td>wq</td><td>よくあるタイポを自動修正</td></tr>
+    </tbody>
+  </table>
+
+  <h3>自動コマンド</h3>
+  <p><code>BufWritePre</code> — 保存先ディレクトリが存在しない場合、確認のうえ自動作成します (<code>:write!</code> の場合は無条件作成)。</p>
+
+  <!-- Keymaps -->
+  <h2 id="keymaps">Keymaps</h2>
+
+  <h3>Normal モード</h3>
+  <table>
+    <thead><tr><th>キー</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td>p</td><td>ペーストしてカーソルを末尾へ移動 (<code>p`]</code>)</td></tr>
+      <tr><td>P</td><td>前方ペーストしてカーソルを末尾へ移動 (<code>P`]</code>)</td></tr>
+      <tr><td>x</td><td>ブラックホールレジスタへ削除 (レジスタを汚さない)</td></tr>
+      <tr><td>X</td><td>ブラックホールレジスタへ行末まで削除</td></tr>
+      <tr><td>&lt;Space&gt;;</td><td>直前のコマンドを再実行 (<code>@:</code>)</td></tr>
+      <tr><td>&lt;Space&gt;w</td><td>ファイル保存 (<code>:write</code>)</td></tr>
+      <tr><td>&lt;Space&gt;e</td><td>Oil でディレクトリを開く</td></tr>
+      <tr><td>&lt;Space&gt;q</td><td>タブを閉じる、なければウィンドウを閉じる</td></tr>
+      <tr><td>&lt;Leader&gt;y</td><td>システムクリップボードへコピー</td></tr>
+      <tr><td>&lt;Leader&gt;d</td><td>システムクリップボードへ切り取り</td></tr>
+      <tr><td>&lt;Space&gt;so</td><td>現在の .lua スクリプトを読み込み (<code>:source</code>)</td></tr>
+      <tr><td>q:</td><td>無効化 (コマンドラインウィンドウを開かない)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Visual モード</h3>
+  <table>
+    <thead><tr><th>キー</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td>p</td><td>レジスタを変えずにペースト (<code>P</code>)</td></tr>
+      <tr><td>P</td><td>レジスタを変えてペースト (<code>p</code>)</td></tr>
+      <tr><td>x</td><td>ブラックホールレジスタへ削除</td></tr>
+      <tr><td>&lt;Space&gt;so</td><td>選択範囲のみを読み込み</td></tr>
+      <tr><td>&lt;Leader&gt;y</td><td>システムクリップボードへコピー</td></tr>
+      <tr><td>&lt;Leader&gt;d</td><td>システムクリップボードへ切り取り</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Insert モード</h3>
+  <table>
+    <thead><tr><th>キー</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td>jj</td><td>Esc (ノーマルモードへ)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Command モード</h3>
+  <table>
+    <thead><tr><th>キー</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td>&lt;C-b&gt;</td><td>左へ移動 (Emacs風)</td></tr>
+      <tr><td>&lt;C-f&gt;</td><td>右へ移動 (Emacs風)</td></tr>
+      <tr><td>&lt;C-a&gt;</td><td>行頭へ移動 (Emacs風)</td></tr>
+      <tr><td>&lt;C-e&gt;</td><td>行末へ移動 (Emacs風)</td></tr>
+      <tr><td>&lt;C-h&gt;</td><td>Backspace (Emacs風)</td></tr>
+      <tr><td>&lt;C-d&gt;</td><td>Delete (Emacs風)</td></tr>
+      <tr><td>&lt;C-n&gt;</td><td>wildmenu: 次候補 / 通常: 履歴を下に</td></tr>
+      <tr><td>&lt;C-p&gt;</td><td>wildmenu: 前候補 / 通常: 履歴を上に</td></tr>
+      <tr><td>&lt;C-s&gt;</td><td>Flash 検索のトグル</td></tr>
+    </tbody>
+  </table>
+
+  <!-- LSP -->
+  <h2 id="lsp">LSP</h2>
+  <p>Neovim 組み込みの <code>vim.lsp</code> を使用し、プラグインの <code>nvim-lspconfig</code> は依存関係として宣言のみ。</p>
+
+  <h3>有効な言語サーバー</h3>
+  <table>
+    <thead><tr><th>サーバー</th><th>対象言語</th><th>設定ファイル</th></tr></thead>
+    <tbody>
+      <tr><td>lua_ls</td><td>Lua</td><td>lsp/lua_ls.lua</td></tr>
+      <tr><td>nixd</td><td>Nix</td><td>lsp/nixd.lua</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Plugin Manager -->
+  <h2 id="plugin-manager">Plugin Manager — lazy.nvim</h2>
+  <div class="plugin-card">
+    <div class="plugin-name">lazy.nvim</div>
+    <div class="plugin-repo">folke/lazy.nvim</div>
+    <p>
+      起動時に自動クローンしてブートストラップ。
+      <code>lua/plugins/</code> 以下のファイルを自動インポート (<code>{ import = "plugins" }</code>)。
+      ロックファイルは <code>$XDG_DATA_HOME/nvim/lazy-lock.json</code> に保存されます。
+    </p>
+  </div>
+
+  <!-- Colorscheme -->
+  <h2 id="colorscheme">Colorscheme</h2>
+  <div class="plugin-card">
+    <div class="plugin-name">catppuccin</div>
+    <div class="plugin-repo">catppuccin/nvim</div>
+    <span class="badge badge-eager">eager (priority=1000)</span>
+    <p style="margin-top:10px">
+      フレーバーはデフォルト (<em>mocha</em> 相当)。<strong>背景透過</strong> (<code>transparent_background = true</code>) を有効にしています。
+    </p>
+  </div>
+
+  <!-- Completion -->
+  <h2 id="completion">Completion — blink.cmp</h2>
+  <div class="plugin-card">
+    <div class="plugin-name">blink.cmp</div>
+    <div class="plugin-repo">saghen/blink.cmp</div>
+    <span class="badge badge-lazy">lazy</span>
+    <p style="margin-top:10px">Rust 実装の高速補完エンジン。<code>friendly-snippets</code> をスニペットソースに使用。</p>
+    <h3 style="margin-top:14px">設定</h3>
+    <table>
+      <thead><tr><th>項目</th><th>値</th></tr></thead>
+      <tbody>
+        <tr><td>keymap preset</td><td>default</td></tr>
+        <tr><td>nerd_font_variant</td><td>mono</td></tr>
+        <tr><td>documentation auto_show</td><td>false</td></tr>
+        <tr><td>sources</td><td>lsp, path, snippets, buffer</td></tr>
+        <tr><td>fuzzy implementation</td><td>prefer_rust_with_warning</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- File Explorer -->
+  <h2 id="file-explorer">File Explorer — oil.nvim</h2>
+  <div class="plugin-card">
+    <div class="plugin-name">oil.nvim</div>
+    <div class="plugin-repo">stevearc/oil.nvim</div>
+    <span class="badge badge-eager">eager (lazy=false)</span>
+    <p style="margin-top:10px">
+      バッファのようにファイルシステムを編集できるファイラー。
+      <code>mini.icons</code> をアイコンとして使用。
+    </p>
+    <h3 style="margin-top:14px">キーマップ</h3>
+    <table>
+      <thead><tr><th>キー</th><th>動作</th></tr></thead>
+      <tbody>
+        <tr><td>&lt;Space&gt;e</td><td>Oil を開く (親ディレクトリ)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Motion -->
+  <h2 id="motion">Motion — flash.nvim</h2>
+  <div class="plugin-card">
+    <div class="plugin-name">flash.nvim</div>
+    <div class="plugin-repo">folke/flash.nvim</div>
+    <span class="badge badge-event">event=VeryLazy</span>
+    <p style="margin-top:10px">
+      EasyMotion / Hop の後継。ラベルジャンプで画面上の任意の位置に瞬時に移動できます。
+      Treesitter と連携したノード選択も可能です。
+    </p>
+    <h3 style="margin-top:14px">キーマップ</h3>
+    <table>
+      <thead><tr><th>キー</th><th>モード</th><th>動作</th></tr></thead>
+      <tbody>
+        <tr><td>s</td><td>n, x, o</td><td>Flash ジャンプ (文字検索でラベル表示)</td></tr>
+        <tr><td>S</td><td>n, x, o</td><td>Treesitter ノードジャンプ</td></tr>
+        <tr><td>r</td><td>o</td><td>Remote Flash (オペレータ適用先をリモート指定)</td></tr>
+        <tr><td>R</td><td>o, x</td><td>Treesitter 検索</td></tr>
+        <tr><td>&lt;C-s&gt;</td><td>c</td><td>コマンドモードでの Flash トグル</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Snacks -->
+  <h2 id="snacks">Snacks.nvim</h2>
+  <div class="plugin-card">
+    <div class="plugin-name">snacks.nvim</div>
+    <div class="plugin-repo">folke/snacks.nvim</div>
+    <span class="badge badge-eager">eager (priority=1000, lazy=false)</span>
+    <p style="margin-top:10px">
+      小さな QoL プラグインのコレクション。以下のモジュールを有効化しています。
+    </p>
+    <h3 style="margin-top:14px">有効モジュール</h3>
+    <table>
+      <thead><tr><th>モジュール</th><th>機能</th></tr></thead>
+      <tbody>
+        <tr><td>bigfile</td><td>巨大ファイルを開くときに遅延を防ぐ最適化</td></tr>
+        <tr><td>dashboard</td><td>起動時のスタートダッシュボード</td></tr>
+        <tr><td>indent</td><td>インデントガイドの表示</td></tr>
+        <tr><td>input</td><td>vim.ui.input の置き換え (モーダル入力 UI)</td></tr>
+        <tr><td>notifier</td><td>vim.notify の置き換え (トースト通知)</td></tr>
+        <tr><td>picker</td><td>ファイル検索・全文検索などのファジーファインダー</td></tr>
+        <tr><td>quickfile</td><td>小さなファイルの高速表示</td></tr>
+        <tr><td>scroll</td><td>スムーズスクロール</td></tr>
+        <tr><td>statuscolumn</td><td>行番号・サインカラムのカスタム表示</td></tr>
+        <tr><td>words</td><td>カーソル下の単語のハイライト</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="search">検索 (Snacks.picker)</h3>
+  <p>
+    全文検索は <code>ripgrep</code>、ファイル検索は <code>fd</code> を使用します
+    (どちらも <code>home/nvim.nix</code> の <code>extraPackages</code> で導入)。
+  </p>
+  <h3>ファイル検索</h3>
+  <table>
+    <thead><tr><th>キー</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td>&lt;Leader&gt;&lt;Space&gt;</td><td>スマート検索 (最近のファイル・バッファ・プロジェクト内ファイルを統合)</td></tr>
+      <tr><td>&lt;Leader&gt;ff</td><td>ファイル名で検索</td></tr>
+      <tr><td>&lt;Leader&gt;fg</td><td>git 管理下のファイルのみ検索</td></tr>
+      <tr><td>&lt;Leader&gt;fr</td><td>最近開いたファイル</td></tr>
+      <tr><td>&lt;Leader&gt;fb</td><td>開いているバッファ</td></tr>
+    </tbody>
+  </table>
+  <h3>全文検索</h3>
+  <table>
+    <thead><tr><th>キー</th><th>モード</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td>&lt;Leader&gt;/</td><td>n</td><td>プロジェクト全体を grep</td></tr>
+      <tr><td>&lt;Leader&gt;sg</td><td>n</td><td>プロジェクト全体を grep (<code>&lt;Leader&gt;/</code> と同じ)</td></tr>
+      <tr><td>&lt;Leader&gt;sw</td><td>n, x</td><td>カーソル下の単語 / 選択範囲で grep</td></tr>
+      <tr><td>&lt;Leader&gt;sb</td><td>n</td><td>現在のバッファ内の行を検索</td></tr>
+      <tr><td>&lt;Leader&gt;sr</td><td>n</td><td>直前の picker を再開</td></tr>
+    </tbody>
+  </table>
+
+</main>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

@@ -10,6 +10,9 @@
     extraPackages = with pkgs; [
       lua-language-server
       nixd
+      # snacks.picker の grep / files 用
+      ripgrep
+      fd
     ];
   };
 
