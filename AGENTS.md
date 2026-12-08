@@ -25,6 +25,17 @@ nix build .#nixosConfigurations.minipc.config.system.build.toplevel
 nix build .#homeConfigurations.myHome.activationPackage
 ```
 
+## Tooling
+
+- `python3` / `python` are not installed globally. When a task needs Python (or another missing CLI tool), do not stop; run it temporarily with `nix-shell`:
+
+  ```bash
+  nix-shell -p python3 --run 'python3 script.py'
+  nix-shell -p python3Packages.pyyaml --run 'python3 -c "import yaml"'
+  ```
+
+- Do not add such tools to the system or Home Manager packages just to complete a task unless the user asks.
+
 ## Editing Guidelines
 
 - Follow the existing module layout under `hosts/common`, `hosts/<host>`, and `home`.
