@@ -65,3 +65,16 @@
 - [x] ダミーの `example` を `secrets/secrets.yaml` と `home/secrets.nix` から消す。
   (実際の秘密を入れる前に削除した。`secrets/secrets.yaml` は空の `{}` を暗号化したもので、`sops secrets/secrets.yaml` でそのまま追記できる)
 - [ ] 必要になったら、NixOS 側 (`hosts/`) への sops-nix の導入を検討する。
+
+## 追記: ダミー削除後に復号済みファイルが残った件
+
+ダミーを消して `hms` したあとも、`~/.config/sops-nix/secrets/example` が残っていた。
+
+- 原因: `sops.secrets` が空だと、sops-nix の Home Manager モジュールは `sops-nix.service` を作らない。
+  `~/.config/systemd/user/sops-nix.service` が無くなり、新しい世代では復号処理が一度も動いていなかった。
+  そのため、前の世代 (`/run/user/1000/secrets.d/2`) とそこを指すリンク `~/.config/sops-nix/secrets` が残った。
+- 確認: 現在の Home Manager 世代 (48) と main のビルド結果が同じストアパスで、設定自体は反映済みだった。
+- 対応: ユーザーの了承を得て、リンクと `/run/user/1000/secrets.d/2` を削除した。
+  `secrets.d/age-keys.txt` は sops-nix が使う鍵ファイルなので残した。
+- 実害: 中身はダミーの `hello` だけ。`/run/user` はメモリ上の領域なので、再起動でも消える。
+- 同じ状況の対処法を `docs/secrets.md` の「トラブルシュート」に追記した。
