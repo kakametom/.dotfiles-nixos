@@ -34,23 +34,56 @@ nix shell nixpkgs#age -c age-keygen >> ~/.config/sops/age/keys.txt
 ### Bitwarden へのバックアップ
 
 鍵を失うと `secrets/` を復号できなくなるため、秘密鍵を Bitwarden にも保存しておく。
+`keys.txt` には 2 本の鍵が入っており、それぞれ別アイテム (セキュアメモ) で保存している。
 
-```sh
-bw login                 # 初回のみ
-export BW_SESSION="$(bw unlock --raw)"
-# Web Vault / アプリから「セキュアメモ」として keys.txt の中身を保存するのが簡単
-```
+| Bitwarden のアイテム名 | 公開鍵 | 用途 |
+| --- | --- | --- |
+| `infra/sops/admin` | `age12rd03xctxj74jfqf086k2d8ggfkg5gjqmxrvlyq0znfg039c0stsccpwak` | サーバー管理用 |
+| `dotfiles-nixos_age-key` | `age1a0myyq5pqw2zr8cxdvhqrp0qmupkgn94m0sl9utv5gz9gh98a9nqs9alsn` | このリポジトリ (`.sops.yaml`) |
 
 ## 新しいマシンでの復元
 
-Bitwarden から秘密鍵を取り出し、`~/.config/sops/age/keys.txt` に置いてから `hms` を実行する。
+Bitwarden の 2 アイテムを結合して `~/.config/sops/age/keys.txt` を作り、`hms` を実行する。
+秘密鍵がディスクに一瞬でも他人から読める権限で書かれないよう、`umask 077` で作成する。
+(bash / zsh / fish どれでもそのまま動く書き方にしてある)
 
 ```sh
+bw login                                 # 初回のみ
+export BW_SESSION="$(bw unlock --raw)"   # fish: set -x BW_SESSION (bw unlock --raw)
+bw sync
+
 mkdir -p ~/.config/sops/age
-# セキュアメモの名前を "sops age key" にした場合
-bw get notes "sops age key" >> ~/.config/sops/age/keys.txt   # 既存の鍵を消さないよう追記
-chmod 600 ~/.config/sops/age/keys.txt
+umask 077
+# いったん .new に書き出し、確認してから置き換える
+bw get notes "infra/sops/admin"       >  ~/.config/sops/age/keys.txt.new
+echo                                  >> ~/.config/sops/age/keys.txt.new
+bw get notes "dotfiles-nixos_age-key" >> ~/.config/sops/age/keys.txt.new
+umask 022
 ```
+
+確認 (秘密鍵行が 2 本あり、上の表の公開鍵 2 つが出ればよい):
+
+```sh
+grep -c '^AGE-SECRET-KEY-' ~/.config/sops/age/keys.txt.new   # → 2
+nix shell nixpkgs#age -c age-keygen -y ~/.config/sops/age/keys.txt.new
+```
+
+問題なければ配置して適用する:
+
+```sh
+mv ~/.config/sops/age/keys.txt.new ~/.config/sops/age/keys.txt
+chmod 600 ~/.config/sops/age/keys.txt
+sops -d secrets/secrets.yaml   # 復号できることを確認
+hms
+```
+
+補足:
+- アイテム間の空行や `# created:` などのコメント行は age が無視するので、そのまま結合してよい。
+- 名前が部分一致するアイテムが複数あると `bw get` は "More than one result" で失敗する。
+  その場合は `bw list items --search dotfiles-nixos_age-key` の JSON 出力から `id` を調べ、
+  `bw get notes <id>` で取得する。
+- メモではなくパスワード欄に保存した場合は `bw get notes` を `bw get password` に置き換える。
+- 作業が終わったら `bw lock` して `BW_SESSION` を消す。
 
 ## 秘密の追加・編集
 
