@@ -99,9 +99,6 @@ hms
    ```
 3. `hms` で適用。`~/.config/sops-nix/secrets/github_token` に復号される。
 
-`secrets.example` は動作確認用のダミーなので、実際の秘密を追加したら
-`secrets/secrets.yaml` と `home/secrets.nix` の両方から削除してよい。
-
 ## 鍵の追加・交換
 
 `.sops.yaml` の公開鍵を変更したら、既存ファイルを再暗号化する。

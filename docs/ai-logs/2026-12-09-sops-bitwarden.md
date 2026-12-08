@@ -62,5 +62,6 @@
 - [x] `hms` で適用し、`cat ~/.config/sops-nix/secrets/example` で `hello` が出ることを確かめる。
 - [x] `systemctl --user status sops-nix.service` が成功していることを確かめる。
   (minipc で確認。oneshot サービスのため `inactive (dead)` だが `status=0/SUCCESS` で正常)
-- [ ] 実際の秘密を追加したら、ダミーの `example` を `secrets/secrets.yaml` と `home/secrets.nix` から消す。
+- [x] ダミーの `example` を `secrets/secrets.yaml` と `home/secrets.nix` から消す。
+  (実際の秘密を入れる前に削除した。`secrets/secrets.yaml` は空の `{}` を暗号化したもので、`sops secrets/secrets.yaml` でそのまま追記できる)
 - [ ] 必要になったら、NixOS 側 (`hosts/`) への sops-nix の導入を検討する。
