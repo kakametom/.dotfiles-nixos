@@ -122,3 +122,21 @@ bw lock
 
 - 復号サービスの状態: `systemctl --user status sops-nix.service`
 - 手動復号の確認: `sops -d secrets/secrets.yaml`
+
+### 秘密を全部消したのに、復号済みのファイルが残る
+
+`sops.secrets` が空になると、sops-nix は `sops-nix.service` を作らない。
+復号処理が動かないため、前の世代で復号したファイルがそのまま残る。
+
+- 復号済みの秘密は `~/.config/sops-nix/secrets` (リンク) → `/run/user/<UID>/secrets.d/<世代番号>/` にある。
+- `/run/user/<UID>` はメモリ上の領域なので、再起動 (または完全なログアウト) で消える。
+- 秘密を 1 つ以上定義して `hms` すれば、サービスが作り直され、リンクも新しい世代に置き換わる。
+
+すぐに消したい場合は、リンクと参照先の世代ディレクトリを削除する。
+`secrets.d/age-keys.txt` は sops-nix が使う鍵ファイルなので残す。
+
+```sh
+readlink ~/.config/sops-nix/secrets       # 例: /run/user/1000/secrets.d/2
+rm -rf "$(readlink ~/.config/sops-nix/secrets)"
+rm ~/.config/sops-nix/secrets
+```
