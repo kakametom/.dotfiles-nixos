@@ -15,7 +15,7 @@
     age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
     defaultSopsFile = ../secrets/secrets.yaml;
 
-    # 動作確認用のダミー。実際の秘密を追加したら削除する
-    secrets.example = { };
+    # 復号する秘密。secrets/secrets.yaml のキー名で追加する (docs/secrets.md)
+    # secrets.github_token = { };
   };
 }
