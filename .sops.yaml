@@ -1,0 +1,8 @@
+# sops の暗号化ルール。手順は docs/secrets.md を参照。
+keys:
+  - &kaka age1a0myyq5pqw2zr8cxdvhqrp0qmupkgn94m0sl9utv5gz9gh98a9nqs9alsn
+creation_rules:
+  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+          - *kaka

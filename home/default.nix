@@ -9,6 +9,7 @@
     ./plasma.nix
     ./fcitx5.nix
     ./workarounds.nix
+    ./secrets.nix
   ];
 
   home = rec {

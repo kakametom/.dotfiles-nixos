@@ -17,11 +17,15 @@ NixOS + Home Manager によるシステム設定の管理リポジトリ。
 │   ├── git.nix            # Git 設定
 │   ├── fish.nix           # Fish シェル設定 (メインシェル)
 │   ├── plasma.nix         # KDE Plasma 設定 (plasma-manager)
+│   ├── secrets.nix        # sops-nix / Bitwarden CLI
 │   └── nvim/              # Neovim 設定
+├── secrets/
+│   └── secrets.yaml       # sops で暗号化した秘密 (.sops.yaml で鍵を指定)
 ├── docs/
 │   ├── install-vbox.md    # VirtualBox インストール手順
 │   ├── install-minipc.md  # MiniPC インストール手順
-│   └── install-main.md    # メインPC インストール手順
+│   ├── install-main.md    # メインPC インストール手順
+│   └── secrets.md         # 秘密情報の管理 (sops / age / Bitwarden)
 └── scripts/
     └── font-ls.sh         # フォント一覧スクリプト
 ```
@@ -35,6 +39,7 @@ NixOS + Home Manager によるシステム設定の管理リポジトリ。
 - [メインPC (Intel i7-2700 + RTX 3060 Ti)](docs/install-main.md)
 - [OBS / Google Meet カメラ構成](docs/obs-google-meet-camera.md)
 - [YubiKey / PAM U2F](docs/yubikey.md)
+- [秘密情報の管理 (sops-nix / Bitwarden CLI)](docs/secrets.md)
 
 ---
 
