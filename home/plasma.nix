@@ -1,4 +1,4 @@
-{ ... }: {
+{ pkgs, ... }: {
   programs.plasma = {
     enable = true;
     # 設定例（必要に応じて追記していく）
@@ -18,6 +18,17 @@
         "Switch to Desktop 4" = "Ctrl+4";
       };
     };
+
+    # 聞き流し用ブラウザ (Brave) の再生/停止。フォーカスが無くても効く (MPRIS 経由)
+    # マウスのボタンからは KDE の「追加のボタン」機能でこのキーを送る
+    hotkeys.commands."brave-play-pause" = {
+      name = "Brave の再生/停止";
+      key = "Meta+Ctrl+Alt+P";
+      command = "${pkgs.playerctl}/bin/playerctl --player=brave play-pause";
+    };
+    # マウスの追加ボタン → 上のショートカット (システム設定 > マウス > 追加のボタン と同じ設定)
+    # 全マウス共通。ExtraButton4 は ELECOM IST PRO の空きボタン
+    configFile.kcminputrc."ButtonRebinds/Mouse".ExtraButton4 = "Key,Meta+Ctrl+Alt+P";
 
     # Cinnamonライクなパネルレイアウト
     # 左: アプリランチャー → タスクバー → 右: システムトレイ → 時計
