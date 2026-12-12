@@ -7,8 +7,6 @@
     # Steam（ゲーム用。vbox には入れない）
     ../../hosts/common/steam.nix
     ./kde.nix
-    # 多ボタンマウスの割り当て (xremap)
-    ./mouse.nix
   ];
 
   networking.hostName = "minipc";
