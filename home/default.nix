@@ -1,4 +1,4 @@
-{ pkgs, config, ... }: {
+{ pkgs, config, inputs, ... }: {
   imports = [
     ./git.nix
     ./nvim.nix
@@ -28,6 +28,7 @@
     herdr
     playerctl # メディアプレーヤー (MPRIS) の操作
     google-chrome
+    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta
     # UpNote: nixpkgs未対応のため AppImage をラッパーで起動
     # AppImage本体は ~/Applications/UpNote.AppImage に配置すること
     (pkgs.writeShellScriptBin "upnote" ''
