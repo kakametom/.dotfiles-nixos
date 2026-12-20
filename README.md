@@ -120,7 +120,7 @@ minipc / main で有効（`hosts/common/steam.nix`）。vbox には入れてい�
 
 ## 依存関係
 
-- [nixpkgs-unstable](https://github.com/NixOS/nixpkgs/tree/nixpkgs-unstable)
+- [nixos-unstable](https://github.com/NixOS/nixpkgs/tree/nixos-unstable)
 - [home-manager](https://github.com/nix-community/home-manager)
 - [xremap](https://github.com/xremap/nix-flake)
 - [plasma-manager](https://github.com/nix-community/plasma-manager)
