@@ -44,6 +44,23 @@ nix build .#homeConfigurations.myHome.activationPackage
 - Put user-level packages and dotfiles in `home`.
 - Keep README focused on human-facing usage and installation notes.
 
+## Worktrees
+
+- Do all work that changes files outside `docs/ai-logs/` in a dedicated git worktree on a new branch, not in the main checkout.
+- Keep the main checkout (`~/dotfiles-nixos`) on a clean `main`; do not edit or switch branches there.
+- Work that changes only files under `docs/ai-logs/` may be done directly on `main` in the main checkout.
+- Create worktrees next to the repository, under `../dotfiles-nixos-worktrees/`, named after the branch with `/` replaced by `-`:
+
+  ```bash
+  git fetch origin
+  git worktree add -b feat/foo ../dotfiles-nixos-worktrees/feat-foo origin/main
+  git -C ../dotfiles-nixos-worktrees/feat-foo branch --unset-upstream
+  ```
+
+- Run edits, validation (`nix eval` / `nix build`) and commits inside the worktree. Flakes only see files tracked by git, so `git add` new files before evaluating.
+- Before creating a worktree, check `git worktree list` and reuse an existing worktree for the same task instead of creating a duplicate.
+- After the branch is merged or abandoned, remove the worktree with `git worktree remove <path>` and delete the branch. Ask the user before removing a worktree with uncommitted changes.
+
 ## Git Workflow
 
 - Commits that change only files under `docs/ai-logs/` may be pushed directly to `main` without asking.
