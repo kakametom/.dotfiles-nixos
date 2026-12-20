@@ -36,7 +36,7 @@
     '')
   ];
 
-  # claude-code / codex: アップストリームの更新頻度（ほぼ毎日）が
+  # claude-code / codex / antigravity-cli (agy): アップストリームの更新頻度（ほぼ毎日）が
   # Nixのビルド/switchサイクルに追いつかず、nixpkgs側も自己更新機能を
   # 無効化してしまうため、公式インストーラで手動管理する（README参照）。
   # インストール先の ~/.local/bin を使えるようにPATHへ追加するのみ。

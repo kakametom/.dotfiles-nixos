@@ -104,7 +104,7 @@ minipc / main で有効（`hosts/common/steam.nix`）。vbox には入れてい�
   - ゲーム側はウィンドウモードにする。`PROTON_ENABLE_WAYLAND=1` とは併用しない
 - Remote Play / LAN 転送用のポートは開放していない
 
-## claude-code / codex
+## claude-code / codex / Antigravity CLI
 
 アップストリームの更新頻度（ほぼ毎日、日によっては複数回）が Nix のビルド/switch
 サイクルに追いつかず、かつ nixpkgs 側パッケージはストアが読み取り専用のため
@@ -113,10 +113,14 @@ minipc / main で有効（`hosts/common/steam.nix`）。vbox には入れてい�
 
 - claude-code: https://claude.ai/install.sh （`curl -fsSL https://claude.ai/install.sh | bash`）
 - codex: https://chatgpt.com/codex/install.sh （`curl -fsSL https://chatgpt.com/codex/install.sh | sh`）
+- Antigravity CLI (`agy`): https://antigravity.google/cli/install.sh （`curl -fsSL https://antigravity.google/cli/install.sh | bash`）
 
 いずれも `~/.local/bin` にインストールされる想定で、home/default.nix の
 `home.sessionPath` で PATH に追加済み。更新は各ツールの自己更新コマンド
-（`claude update` など）に任せる。
+（`claude update` など）に任せる。`agy` は通常の起動時にバックグラウンドで
+自己更新される。インストーラは最後に `agy install` でシェル設定を試みるが、
+シェルの設定ファイルは Home Manager 管理（読み取り専用）のため反映されなくてよい
+（PATH は上記で設定済み）。
 
 ## 依存関係
 
