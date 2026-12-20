@@ -22,6 +22,7 @@ NixOS + Home Manager によるシステム設定の管理リポジトリ。
 ├── secrets/
 │   └── secrets.yaml       # sops で暗号化した秘密 (.sops.yaml で鍵を指定)
 ├── docs/
+│   ├── install-gui.md     # GUI インストール手順（VirtualBox・MiniPC 共通）
 │   ├── install-vbox.md    # VirtualBox インストール手順
 │   ├── install-minipc.md  # MiniPC インストール手順
 │   ├── install-main.md    # メインPC インストール手順
@@ -32,11 +33,18 @@ NixOS + Home Manager によるシステム設定の管理リポジトリ。
 
 ## 新規マシンへのインストール手順
 
-機種別の詳細手順は `docs/` を参照:
+### GUI で手軽にインストール
+
+[VirtualBox・MiniPC 共通の GUI 手順](docs/install-gui.md) では、ディスクの分割をインストーラーに任せ、初回起動後に dotfiles を適用する。
+
+### CLI でディスク構成を指定してインストール
 
 - [VirtualBox VM](docs/install-vbox.md)
 - [MiniPC (AMD Ryzen 7 8745H + Radeon 780M)](docs/install-minipc.md)
 - [メインPC (Intel i7-2700 + RTX 3060 Ti)](docs/install-main.md)
+
+### 関連ドキュメント
+
 - [OBS / Google Meet カメラ構成](docs/obs-google-meet-camera.md)
 - [YubiKey / PAM U2F](docs/yubikey.md)
 - [秘密情報の管理 (sops-nix / Bitwarden CLI)](docs/secrets.md)
